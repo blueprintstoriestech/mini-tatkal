@@ -1,0 +1,17 @@
+0 · Two people click berth 23 at the same moment
+   no lock  : Priya AND Pune passenger both got it  <- double booking
+   with lock: Priya got it, the other is told 'sorry'
+
+100 seats · 100,000 users in 1 second · server handles 2,000 requests/s · users give up waiting after 5s
+
+                                            NO QUEUE    WAITING ROOM
+Booking requests the server handled          908,155             100
+Requests that timed out (an error)           897,950               0
+Seats booked                                     100             100
+Users who gave up after 10 tries              89,795               0
+Everyone had an answer after                  74.5 s           1.0 s
+
+Priya (user #38,512):
+   no queue    : 10:00:00.4  try  1: waited 5s, ERROR
+                 ... 10 tries in all, last: 10:01:02.5  try 10: waited 5s, ERROR
+   waiting room: place in line 38,512: SOLD OUT, told at 10:00:00.4, 1 try
